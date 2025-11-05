@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink-900 text-white antialiased;
+}
+
+.hero-grid {
+  background-image: var(--hero-grid, radial-gradient(circle at center, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%));
+}
+
+.masked-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.masked-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -120px;
+  z-index: -1;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(114, 241, 184, 0.35), transparent 50%);
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
